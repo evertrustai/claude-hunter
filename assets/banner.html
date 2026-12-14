@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920">
+<title>Claude Hunter Banner</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1920px;
+    height: 960px;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: #fff;
+    position: relative;
+    background: #08080c;
+  }
+
+  /* ── Deep layered background ── */
+  .bg-layer {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 50%, rgba(160,20,40,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 80% 20%, rgba(120,15,30,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 60% at 15% 85%, rgba(100,10,25,0.04) 0%, transparent 50%),
+      linear-gradient(160deg, #08080c 0%, #0d0d14 50%, #08080c 100%);
+  }
+
+  /* ── Noise texture overlay ── */
+  .noise {
+    position: absolute; inset: 0;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 256px 256px;
+  }
+
+  /* ── Diagonal light streaks ── */
+  .streak-1 {
+    position: absolute;
+    width: 600px; height: 1px;
+    top: 280px; left: -50px;
+    transform: rotate(-25deg);
+    background: linear-gradient(90deg, transparent, rgba(196,30,58,0.12), transparent);
+  }
+  .streak-2 {
+    position: absolute;
+    width: 800px; height: 1px;
+    top: 450px; left: 200px;
+    transform: rotate(-25deg);
+    background: linear-gradient(90deg, transparent, rgba(196,30,58,0.08), transparent);
+  }
+  .streak-3 {
+    position: absolute;
+    width: 500px; height: 1px;
+    top: 600px; right: -100px;
+    transform: rotate(-25deg);
+    background: linear-gradient(90deg, transparent, rgba(196,30,58,0.06), transparent);
+  }
+
+  /* ── Top accent bar ── */
+  .top-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 5%, #8B0000 25%, #C41E3A 50%, #8B0000 75%, transparent 95%);
+  }
+
+  /* ── Main container ── */
+  .container {
+    position: relative;
+    z-index: 10;
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 120px;
+    gap: 80px;
+  }
+
+  /* ── LEFT SIDE ── */
+  .left {
+    flex: 1.1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Logo + badge */
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 32px;
+  }
+
+  .claude-logo-wrap {
+    position: relative;
+    width: 90px; height: 90px;
+  }
+
+  /* Glow behind logo */
+  .logo-glow {
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,30,58,0.2) 0%, transparent 70%);
+    filter: blur(15px);
+  }
+
+  .claude-logo {
+    position: relative;
+    width: 90px; height: 90px;
+    z-index: 2;
+  }
+
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #C41E3A;
+    padding: 6px 16px;
+    border: 1px solid rgba(196,30,58,0.25);
+    background: rgba(196,30,58,0.04);
+  }
+
+  /* Title with effects */
+  .title-wrap {
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .title {
+    font-size: 110px;
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -3px;
+  }
+
+  .t-claude {
+    color: #E8E8E8;
+    text-shadow:
+      0 0 60px rgba(255,255,255,0.06),
+      0 2px 4px rgba(0,0,0,0.5);
+  }
+
+  .t-hunter {
+    background: linear-gradient(135deg, #E8303B 0%, #C41E3A 40%, #9B1530 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 8px rgba(196,30,58,0.3));
+  }
+
+  .subtitle {
+    font-size: 17px;
+    font-weight: 400;
+    color: #555;
+    letter-spacing: 0.3px;
+    margin-bottom: 36px;
+    padding-left: 4px;
+  }
+
+  /* Category pills */
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 36px;
+  }
+
+  .pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+  }
+
+  .pill.red {
+    color: #C41E3A;
+    background: rgba(196,30,58,0.08);
+    border: 1px solid rgba(196,30,58,0.2);
+  }
+
+  .pill.ghost {
+    color: #777;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* Install */
+  .install {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #555;
+    padding: 14px 22px;
+    background: rgba(255,255,255,0.015);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 8px;
+    max-width: 720px;
+  }
+
+  .install .dollar { color: #C41E3A; font-weight: 700; }
+
+  /* ── VERTICAL DIVIDER ── */
+  .divider {
+    width: 1px;
+    height: 55%;
+    background: linear-gradient(180deg, transparent 0%, rgba(196,30,58,0.15) 20%, rgba(196,30,58,0.25) 50%, rgba(196,30,58,0.15) 80%, transparent 100%);
+    flex-shrink: 0;
+  }
+
+  /* ── RIGHT SIDE ── */
+  .right {
+    flex: 0.7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* Soft glow behind 208 */
+  .stat-glow {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(196,30,58,0.08) 0%, transparent 65%);
+    filter: blur(50px);
+  }
+
+  .big-num {
+    position: relative; z-index: 2;
+    font-size: 180px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -8px;
+    background: linear-gradient(180deg, #E8303B 0%, #C41E3A 50%, #8B1525 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 4px 20px rgba(196,30,58,0.25));
+    margin-bottom: 2px;
+  }
+
+  .big-label {
+    position: relative; z-index: 2;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 10px;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 46px;
+  }
+
+  /* Mini stats */
+  .mini-stats {
+    position: relative; z-index: 2;
+    display: flex;
+    gap: 50px;
+    margin-bottom: 46px;
+  }
+
+  .m-stat { text-align: center; }
+
+  .m-stat .m-num {
+    font-size: 38px;
+    font-weight: 800;
+    color: #ddd;
+    line-height: 1;
+    margin-bottom: 5px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+
+  .m-stat .m-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #555;
+  }
+
+  /* Thin line */
+  .h-line {
+    width: 60px;
+    height: 1px;
+    background: rgba(196,30,58,0.3);
+    margin-bottom: 24px;
+    position: relative; z-index: 2;
+  }
+
+  .author {
+    position: relative; z-index: 2;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #444;
+    letter-spacing: 0.5px;
+  }
+
+  .author span { color: #999; }
+
+  /* ── Decorative corner marks ── */
+  .corner { position: absolute; z-index: 5; }
+  .corner svg { display: block; }
+  .c-tl { top: 30px; left: 30px; }
+  .c-tr { top: 30px; right: 30px; }
+  .c-bl { bottom: 30px; left: 30px; }
+  .c-br { bottom: 30px; right: 30px; }
+</style>
+</head>
+<body>
+  <div class="bg-layer"></div>
+  <div class="noise"></div>
+  <div class="streak-1"></div>
+  <div class="streak-2"></div>
+  <div class="streak-3"></div>
+  <div class="top-bar"></div>
+
+  <!-- Corner marks -->
+  <div class="corner c-tl">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M0 8V0H8" stroke="rgba(196,30,58,0.2)" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="corner c-tr">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M24 8V0H16" stroke="rgba(196,30,58,0.2)" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="corner c-bl">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M0 16V24H8" stroke="rgba(196,30,58,0.2)" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="corner c-br">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M24 16V24H16" stroke="rgba(196,30,58,0.2)" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <div class="container">
+    <!-- LEFT -->
+    <div class="left">
+      <div class="logo-area">
+        <div class="claude-logo-wrap">
+          <div class="logo-glow"></div>
+          <!-- Custom Claude Hunter logo: hexagonal scope with crosshair and breach marker -->
+          <svg class="claude-logo" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logo-grad" x1="10" y1="10" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E8303B"/>
+                <stop offset="100%" stop-color="#9B1530"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Outer hexagon ring — broken into 6 arcs with gaps -->
+            <path d="M45,6 L74,22" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M78,28 L78,62" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M74,68 L45,84" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M39,84 L16,68" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M12,62 L12,28" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M16,22 L39,6" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Inner hexagon — solid, smaller -->
+            <polygon points="45,24 63,34 63,56 45,66 27,56 27,34" stroke="#C41E3A" stroke-width="1.5" fill="none" opacity="0.4"/>
+
+            <!-- Crosshair lines — extending through both hexagons -->
+            <line x1="45" y1="2" x2="45" y2="38" stroke="#C41E3A" stroke-width="1" opacity="0.6"/>
+            <line x1="45" y1="52" x2="45" y2="88" stroke="#C41E3A" stroke-width="1" opacity="0.6"/>
+            <line x1="2" y1="45" x2="38" y2="45" stroke="#C41E3A" stroke-width="1" opacity="0.6"/>
+            <line x1="52" y1="45" x2="88" y2="45" stroke="#C41E3A" stroke-width="1" opacity="0.6"/>
+
+            <!-- Small tick marks at extremes -->
+            <line x1="43" y1="2" x2="47" y2="2" stroke="#C41E3A" stroke-width="1.5" opacity="0.5"/>
+            <line x1="43" y1="88" x2="47" y2="88" stroke="#C41E3A" stroke-width="1.5" opacity="0.5"/>
+            <line x1="2" y1="43" x2="2" y2="47" stroke="#C41E3A" stroke-width="1.5" opacity="0.5"/>
+            <line x1="88" y1="43" x2="88" y2="47" stroke="#C41E3A" stroke-width="1.5" opacity="0.5"/>
+
+            <!-- Center target: filled diamond -->
+            <rect x="41" y="41" width="8" height="8" rx="1" transform="rotate(45 45 45)" fill="url(#logo-grad)"/>
+
+            <!-- Breach arrow — small chevron at bottom-right pointing inward -->
+            <path d="M72,72 L62,62" stroke="#E8303B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M72,66 L72,72 L66,72" stroke="#E8303B" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="badge">Skill Arsenal</div>
+      </div>
+
+      <div class="title-wrap">
+        <div class="title">
+          <span class="t-claude">claude </span><span class="t-hunter">hunter</span>
+        </div>
+      </div>
+
+      <div class="subtitle">The complete bug bounty skill arsenal for Claude Code</div>
+
+      <div class="pills">
+        <div class="pill red">Bug Bounty</div>
+        <div class="pill red">AI / LLM Security</div>
+        <div class="pill ghost">API</div>
+        <div class="pill ghost">Web</div>
+        <div class="pill ghost">Cloud</div>
+        <div class="pill ghost">Mobile</div>
+        <div class="pill ghost">Web3</div>
+        <div class="pill ghost">Recon</div>
+      </div>
+
+      <div class="install">
+        <span class="dollar">$</span>
+        git clone https://github.com/evertrustai/claude-hunter ~/.claude/skills/claude-hunter
+      </div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="divider"></div>
+
+    <!-- RIGHT -->
+    <div class="right">
+      <div class="stat-glow"></div>
+      <div class="big-num">208</div>
+      <div class="big-label">Skills</div>
+
+      <div class="mini-stats">
+        <div class="m-stat">
+          <div class="m-num">16</div>
+          <div class="m-label">Commands</div>
+        </div>
+        <div class="m-stat">
+          <div class="m-num">13</div>
+          <div class="m-label">Domains</div>
+        </div>
+        <div class="m-stat">
+          <div class="m-num">24</div>
+          <div class="m-label">Hunt Modules</div>
+        </div>
+      </div>
+
+      <div class="h-line"></div>
+
+      <div class="author">by <span>evertrustai</span></div>
+    </div>
+  </div>
+</body>
+</html>
