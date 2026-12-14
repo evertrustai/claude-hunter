@@ -2,10 +2,10 @@
   "name": "claude-hunter",
   "version": "1.0.0",
   "description": "The complete bug bounty & security research skill arsenal — 208 skills across 13 security domains",
-  "author": "EverTrustAI",
+  "author": "evertrustai",
   "license": "MIT",
-  "repository": "https://github.com/EverTrustAI/claude-hunter",
-  "homepage": "https://github.com/EverTrustAI/claude-hunter",
+  "repository": "https://github.com/evertrustai/claude-hunter",
+  "homepage": "https://github.com/evertrustai/claude-hunter",
   "keywords": [
     "bug-bounty",
     "security",

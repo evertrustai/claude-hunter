@@ -58,8 +58,8 @@ You: "I'm testing this API for BOLA vulnerabilities"
 ### Option A: Claude Code Plugin (Recommended)
 
 ```bash
-/plugin marketplace add EverTrustAI/claude-hunter
-/plugin install claude-hunter@EverTrustAI
+/plugin marketplace add evertrustai/claude-hunter
+/plugin install claude-hunter@evertrustai
 ```
 
 Restart Claude Code. All skills and commands load namespaced under `claude-hunter:`.
@@ -68,18 +68,18 @@ Restart Claude Code. All skills and commands load namespaced under `claude-hunte
 
 **macOS / Linux:**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/EverTrustAI/claude-hunter/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/evertrustai/claude-hunter/main/scripts/install.sh | bash
 ```
 
 **Windows (PowerShell):**
 ```powershell
-irm https://raw.githubusercontent.com/EverTrustAI/claude-hunter/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/evertrustai/claude-hunter/main/scripts/install.ps1 | iex
 ```
 
 ### Option C: Manual Clone
 
 ```bash
-git clone https://github.com/EverTrustAI/claude-hunter.git ~/.claude/skills/claude-hunter
+git clone https://github.com/evertrustai/claude-hunter.git ~/.claude/skills/claude-hunter
 ```
 
 ### Verify Installation
@@ -243,7 +243,7 @@ Skills content (methodology, wordlists, detection patterns): [CC BY 4.0](LICENSE
 
 ## Credits
 
-Built by [EverTrustAI](https://github.com/EverTrustAI)
+Built by [evertrustai](https://github.com/evertrustai)
 
 Inspired by the security research community and the hunters who share their knowledge.
 

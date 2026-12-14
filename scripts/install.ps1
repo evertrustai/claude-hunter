@@ -1,8 +1,8 @@
 # Claude Hunter Installer for Windows
-# https://github.com/EverTrustAI/claude-hunter
+# https://github.com/evertrustai/claude-hunter
 
 $Version = "1.0.0"
-$RepoUrl = "https://github.com/EverTrustAI/claude-hunter.git"
+$RepoUrl = "https://github.com/evertrustai/claude-hunter.git"
 $DefaultTarget = Join-Path $env:USERPROFILE ".claude\skills\claude-hunter"
 
 function Write-Banner {

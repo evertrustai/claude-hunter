@@ -2,10 +2,10 @@
 set -euo pipefail
 
 # Claude Hunter Installer
-# https://github.com/EverTrustAI/claude-hunter
+# https://github.com/evertrustai/claude-hunter
 
 VERSION="1.0.0"
-REPO_URL="https://github.com/EverTrustAI/claude-hunter.git"
+REPO_URL="https://github.com/evertrustai/claude-hunter.git"
 DEFAULT_TARGET="$HOME/.claude/skills/claude-hunter"
 
 # Colors
