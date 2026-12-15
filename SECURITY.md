@@ -35,7 +35,7 @@ If you discover a vulnerability using Claude Hunter:
 
 If you find a security issue in Claude Hunter itself (the skills, scripts, or infrastructure):
 
-- **Email:** security@evertrust.ai
+- **Email:** evertrustai@gmaill.com
 - **Do not** open a public GitHub issue for security vulnerabilities
 - We aim to acknowledge within 48 hours and provide a fix timeline within 7 days
 
